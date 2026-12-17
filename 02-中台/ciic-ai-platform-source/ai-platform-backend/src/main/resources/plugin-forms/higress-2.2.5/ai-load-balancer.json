@@ -1,0 +1,364 @@
+{
+  "type": "object",
+  "description": "选择策略后填写对应参数。网关仍按原生字段保存和执行。",
+  "oneOf": [
+    {
+      "title": "节点 · 全局最少请求",
+      "type": "object",
+      "properties": {
+        "lb_type": {
+          "const": "endpoint"
+        },
+        "lb_policy": {
+          "const": "global_least_request"
+        },
+        "lb_config": {
+          "title": "策略参数",
+          "type": "object",
+          "properties": {
+            "serviceFQDN": {
+              "title": "Redis 服务名（含发现方式后缀）",
+              "type": "string"
+            },
+            "servicePort": {
+              "title": "Redis 端口",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "username": {
+              "title": "Redis 用户名",
+              "type": "string"
+            },
+            "password": {
+              "title": "Redis 密码",
+              "type": "string",
+              "format": "password"
+            },
+            "database": {
+              "title": "Redis 数据库编号",
+              "type": "integer",
+              "minimum": 0
+            },
+            "timeout": {
+              "title": "Redis 超时（毫秒）",
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "serviceFQDN",
+            "servicePort",
+            "username"
+          ]
+        }
+      },
+      "required": [
+        "lb_policy",
+        "lb_config"
+      ]
+    },
+    {
+      "title": "节点 · 前缀缓存",
+      "type": "object",
+      "properties": {
+        "lb_type": {
+          "const": "endpoint"
+        },
+        "lb_policy": {
+          "const": "prefix_cache"
+        },
+        "lb_config": {
+          "title": "策略参数",
+          "type": "object",
+          "properties": {
+            "serviceFQDN": {
+              "title": "Redis 服务名（含发现方式后缀）",
+              "type": "string"
+            },
+            "servicePort": {
+              "title": "Redis 端口",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "username": {
+              "title": "Redis 用户名",
+              "type": "string"
+            },
+            "password": {
+              "title": "Redis 密码",
+              "type": "string",
+              "format": "password"
+            },
+            "database": {
+              "title": "Redis 数据库编号",
+              "type": "integer",
+              "minimum": 0
+            },
+            "timeout": {
+              "title": "Redis 超时（毫秒）",
+              "type": "integer",
+              "minimum": 1
+            },
+            "redisKeyTTL": {
+              "title": "前缀记录有效期（秒）",
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "serviceFQDN",
+            "servicePort",
+            "username"
+          ]
+        }
+      },
+      "required": [
+        "lb_policy",
+        "lb_config"
+      ]
+    },
+    {
+      "title": "节点 · 模型指标",
+      "type": "object",
+      "properties": {
+        "lb_type": {
+          "const": "endpoint"
+        },
+        "lb_policy": {
+          "const": "endpoint_metrics"
+        },
+        "lb_config": {
+          "title": "策略参数",
+          "type": "object",
+          "properties": {
+            "metric_policy": {
+              "title": "指标策略",
+              "type": "string",
+              "enum": [
+                "default",
+                "least",
+                "most"
+              ]
+            },
+            "target_metric": {
+              "title": "目标指标名称",
+              "type": "string"
+            },
+            "rate_limit": {
+              "title": "单节点请求占比上限",
+              "type": "string",
+              "description": "填写 0 到 1 之间的比例。",
+              "pattern": "^(?:0(?:\\.\\d+)?|1(?:\\.0+)?)$"
+            }
+          },
+          "required": [
+            "metric_policy"
+          ]
+        }
+      },
+      "required": [
+        "lb_policy",
+        "lb_config"
+      ]
+    },
+    {
+      "title": "服务 · 网关指标",
+      "type": "object",
+      "properties": {
+        "lb_type": {
+          "const": "cluster"
+        },
+        "lb_policy": {
+          "const": "cluster_metrics"
+        },
+        "lb_config": {
+          "title": "策略参数",
+          "type": "object",
+          "properties": {
+            "mode": {
+              "title": "调度模式",
+              "type": "string",
+              "enum": [
+                "LeastBusy",
+                "LeastTotalLatency",
+                "LeastFirstTokenLatency",
+                "AdaptiveScore"
+              ]
+            },
+            "service_list": {
+              "title": "后端服务列表",
+              "type": "array",
+              "items": {
+                "title": "服务名",
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "rate_limit": {
+              "title": "单服务请求占比上限",
+              "type": "string",
+              "description": "填写 0 到 1 之间的比例。",
+              "pattern": "^(?:0(?:\\.\\d+)?|1(?:\\.0+)?)$"
+            },
+            "cluster_header": {
+              "title": "目标服务请求头",
+              "type": "string"
+            },
+            "queue_size": {
+              "title": "观测窗口请求数",
+              "type": "integer",
+              "minimum": 1
+            },
+            "ewma_beta": {
+              "title": "历史观测权重",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "p2c_choices": {
+              "title": "候选服务采样数",
+              "type": "integer",
+              "minimum": 1
+            },
+            "ttft_weight": {
+              "title": "首包延迟权重",
+              "type": "number",
+              "minimum": 0
+            },
+            "total_latency_weight": {
+              "title": "总时延权重",
+              "type": "number",
+              "minimum": 0
+            },
+            "error_penalty": {
+              "title": "错误率惩罚系数",
+              "type": "number",
+              "minimum": 0
+            },
+            "failure_cooldown_ms": {
+              "title": "失败冷却时间（毫秒）",
+              "type": "integer",
+              "minimum": 0
+            },
+            "metrics_missing_policy": {
+              "title": "缺少指标时的策略",
+              "type": "string"
+            },
+            "global_inflight_enabled": {
+              "title": "跨网关统计并发",
+              "type": "boolean"
+            },
+            "serviceFQDN": {
+              "title": "Redis 服务名（含发现方式后缀）",
+              "type": "string"
+            },
+            "servicePort": {
+              "title": "Redis 端口",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "username": {
+              "title": "Redis 用户名",
+              "type": "string"
+            },
+            "password": {
+              "title": "Redis 密码",
+              "type": "string",
+              "format": "password"
+            },
+            "database": {
+              "title": "Redis 数据库编号",
+              "type": "integer",
+              "minimum": 0
+            },
+            "global_inflight_key_prefix": {
+              "title": "Redis 并发统计键前缀",
+              "type": "string"
+            },
+            "global_inflight_timeout": {
+              "title": "Redis 并发统计超时（毫秒）",
+              "type": "integer",
+              "minimum": 0
+            },
+            "global_inflight_key_ttl": {
+              "title": "Redis 并发统计有效期（秒）",
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "mode",
+            "service_list"
+          ]
+        }
+      },
+      "required": [
+        "lb_policy",
+        "lb_config",
+        "lb_type"
+      ]
+    },
+    {
+      "title": "服务 · 请求头一致性哈希",
+      "type": "object",
+      "properties": {
+        "lb_type": {
+          "const": "cluster"
+        },
+        "lb_policy": {
+          "const": "cluster_hash"
+        },
+        "lb_config": {
+          "title": "策略参数",
+          "type": "object",
+          "properties": {
+            "clusters": {
+              "title": "上游集群及权重（权重总和应为 100）",
+              "type": "array",
+              "items": {
+                "title": "集群",
+                "type": "object",
+                "properties": {
+                  "cluster": {
+                    "title": "上游集群名",
+                    "type": "string"
+                  },
+                  "weight": {
+                    "title": "百分比权重",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "cluster",
+                  "weight"
+                ]
+              },
+              "minItems": 1
+            },
+            "hash_header": {
+              "title": "读取哈希键的请求头",
+              "type": "string"
+            },
+            "cluster_header": {
+              "title": "写入目标集群的请求头",
+              "type": "string"
+            }
+          },
+          "required": [
+            "clusters"
+          ]
+        }
+      },
+      "required": [
+        "lb_policy",
+        "lb_config",
+        "lb_type"
+      ]
+    }
+  ]
+}

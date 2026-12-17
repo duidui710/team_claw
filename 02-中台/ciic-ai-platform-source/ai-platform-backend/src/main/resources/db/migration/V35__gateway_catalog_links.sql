@@ -1,0 +1,10 @@
+CREATE TABLE gateway_catalog_link (
+ id VARCHAR(64) PRIMARY KEY,
+ owner_id VARCHAR(64) NOT NULL,
+ name VARCHAR(100) NOT NULL,
+ capability_type VARCHAR(16) NOT NULL,
+ visibility VARCHAR(16) NOT NULL,
+ route_name VARCHAR(253) NOT NULL UNIQUE,
+ route_uid VARCHAR(64) NOT NULL,
+ created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;

@@ -1,0 +1,2 @@
+# Deprecated: envFrom is an atomic list. Do not apply a partial envFrom patch.
+# Run prepare-portal-patch.py to preserve existing entries and update image in one patch.

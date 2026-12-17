@@ -1,0 +1,63 @@
+package vip.mate.wiki.event;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionPhase;
+import org.springframework.transaction.event.TransactionalEventListener;
+import vip.mate.wiki.WikiProperties;
+import vip.mate.wiki.service.WikiProcessingService;
+
+import java.util.concurrent.Semaphore;
+
+/**
+ * Wiki 处理事件监听器
+ * <p>
+ * RFC-012 Change 1：
+ * <ul>
+ *   <li>事务提交后派发给 Wiki 虚拟线程；手动处理等非事务入口直接派发；</li>
+ *   <li>通过信号量限制同时处理的材料数 ({@link WikiProperties#getMaxParallelRawMaterials()})，
+ *       避免大批量上传瞬间触发 LLM 限流。</li>
+ * </ul>
+ *
+ * @author MateClaw Team
+ */
+@Slf4j
+@Component
+public class WikiProcessingListener {
+
+    private final WikiProcessingService processingService;
+    private final Semaphore rawMaterialSemaphore;
+
+    public WikiProcessingListener(WikiProcessingService processingService, WikiProperties properties) {
+        this.processingService = processingService;
+        int parallel = Math.max(1, properties.getMaxParallelRawMaterials());
+        this.rawMaterialSemaphore = new Semaphore(parallel);
+        log.info("[Wiki] Listener initialized with rawMaterialSemaphore permits={}", parallel);
+    }
+
+    // The worker reads the raw material using a separate connection, so
+    // dispatching before commit can miss the row and leave it pending.
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, fallbackExecution = true)
+    public void onWikiProcessing(WikiProcessingEvent event) {
+        log.info("[Wiki] Processing event received: rawId={}, kbId={}", event.getRawMaterialId(), event.getKbId());
+        // 立即把实际处理派发到 wiki 的虚拟线程池，释放事件发布者线程和共享的 @Async 池
+        WikiProcessingService.WIKI_EXECUTOR.submit(() -> runWithSemaphore(event.getRawMaterialId()));
+    }
+
+    private void runWithSemaphore(Long rawId) {
+        try {
+            rawMaterialSemaphore.acquire();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.warn("[Wiki] Interrupted while waiting for processing slot, rawId={}", rawId);
+            return;
+        }
+        try {
+            processingService.processRawMaterial(rawId);
+        } catch (Exception e) {
+            log.error("[Wiki] Async processing failed for rawId={}: {}", rawId, e.getMessage(), e);
+        } finally {
+            rawMaterialSemaphore.release();
+        }
+    }
+}

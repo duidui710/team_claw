@@ -1,0 +1,2 @@
+# Production upload scripts and checksum inputs must retain Linux line endings.
+deploy/production-ecs/** text eol=lf

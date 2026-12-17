@@ -1,0 +1,6 @@
+CREATE TABLE plugin_runtime_configuration (
+ plugin_name VARCHAR(253) PRIMARY KEY,
+ configuration_json MEDIUMTEXT NOT NULL,
+ updated_by VARCHAR(64) NOT NULL,
+ updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
+);

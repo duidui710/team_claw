@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-center-config
+  namespace: mateclaw
+  labels:
+    app.kubernetes.io/managed-by: uc-prod-stage
+data:
+  SPRING_PROFILES_ACTIVE: mysql
+  SPRING_FLYWAY_TABLE: uc_flyway_schema_history
+  SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
+  SPRING_FLYWAY_BASELINE_VERSION: "0"
+  SPRING_FLYWAY_CLEAN_DISABLED: "true"
+  SPRING_FLYWAY_VALIDATE_ON_MIGRATE: "true"
+  # Unified production domain; SLB routes /ucenter to NodePort 30090 and
+  # does not strip the prefix. The application itself also mounts this
+  # context path so generated links and security matches share one value.
+  SERVER_SERVLET_CONTEXT_PATH: /ucenter
+  # SLB terminates TLS and reaches the pod over HTTP: trust X-Forwarded-Proto
+  # so OAuth saved-request/callback URLs stay on the public https scheme.
+  SERVER_FORWARD_HEADERS_STRATEGY: "framework"
+  UC_ISSUER: "https://ai-prod.ciic.com/ucenter"
+  # OAuth2 callback back into the portal under the unified production domain.
+  UC_PORTAL_REDIRECT_URI: "https://ai-prod.ciic.com/portal/login/oauth2/code/user-center"
+  UC_COOKIE_SECURE: "true"
+  # MDM webhook ingestion (organizations/persons). Decision 2026-11-23:
+  # production mirrors test — no API key header required. Flip to "true"
+  # (key already exists in user-center-prod-settings) to re-enable auth
+  # without rebuilding the image.
+  UC_MDM_ENABLED: "true"
+  UC_MDM_REQUIRE_VERSION: "true"
+  UC_MDM_REQUIRE_API_KEY: "false"
+  # Same identity/logout policy as test. Production IAM credentials must be
+  # supplied in user-center-prod-settings before deploying the current image.
+  UC_COMPANY_ENABLED: "true"
+  UC_COMPANY_REDIRECT_URI: "https://ai-prod.ciic.com/ucenter/login/upstream/company/callback"
+  UC_COMPANY_LOGOUT_ENABLED: "true"
+  UC_COMPANY_LOGOUT_CALLBACK: "https://ai-prod.ciic.com/ucenter/logout/company/callback"
+  UC_PORTAL_LOGOUT_REDIRECT: "https://ai-prod.ciic.com/portal/login"
+  UC_FEISHU_ENABLED: "false"

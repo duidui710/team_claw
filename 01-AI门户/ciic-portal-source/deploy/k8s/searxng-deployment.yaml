@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mateclaw-searxng
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mateclaw-searxng
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mateclaw-searxng
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      containers:
+        - name: searxng
+          image: mateclaw/searxng
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: SEARXNG_BASE_URL
+              value: http://mateclaw-searxng:8080
+            - name: SEARXNG_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: mateclaw-secrets
+                  key: SEARXNG_SECRET
+            - name: UWSGI_WORKERS
+              value: "2"
+            - name: UWSGI_THREADS
+              value: "4"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi

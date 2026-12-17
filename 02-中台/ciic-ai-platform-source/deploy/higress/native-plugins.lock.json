@@ -1,0 +1,7 @@
+{
+  "plugins/ai-load-balancer/2.0.3/plugin.wasm": "e668c800ed7694257c08de71cfc4cffb24e19b40ac2d374b9eb8062edcf33c05",
+  "plugins/ai-proxy/2.0.3/plugin.wasm": "8f5b2dcaac2cc867922d345fa6fd46363b004fea59b2619da4c6b602bbbdfaf3",
+  "plugins/ai-statistics/2.0.3/plugin.wasm": "cf38eee4757ebce2605747207ae078e5b65ef576a28fad78fe215460945294fd",
+  "plugins/key-auth/2.0.0/plugin.wasm": "19ec6a090a2515bbb8df50bbf3786c056a217352647793f6a185fb381f4b4df9",
+  "plugins/model-mapper/2.0.3/plugin.wasm": "98763e3809c8eec5d4157111ad0347d7390e83c4c1df739d1027b8ef8e433c8e"
+}

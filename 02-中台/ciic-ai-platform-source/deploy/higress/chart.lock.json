@@ -1,0 +1,9 @@
+{
+  "version": "2.2.5",
+  "chart": {
+    "file": "higress-2.2.5.tgz",
+    "url": "https://higress.io/helm-charts/higress-2.2.5.tgz",
+    "index": "https://higress.io/helm-charts/index.yaml",
+    "sha256": "d1536262ec228b859a04b348bb65f7c62eafb10ee23ae8e17361ec35c43114e4"
+  }
+}

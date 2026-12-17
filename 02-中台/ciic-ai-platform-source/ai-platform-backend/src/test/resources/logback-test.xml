@@ -1,0 +1,1 @@
+<configuration><logger name="com.aliyun.oss" level="OFF"/><logger name="org.apache.http.wire" level="OFF"/><logger name="org.apache.http.headers" level="OFF"/><root level="WARN"/></configuration>

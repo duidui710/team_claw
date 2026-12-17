@@ -1,0 +1,6 @@
+ALTER TABLE capability_native_step
+ ADD COLUMN sequence_id BIGINT NOT NULL AUTO_INCREMENT UNIQUE,
+ ADD COLUMN resource_path VARCHAR(256),
+ ADD COLUMN shared_resource BOOLEAN NOT NULL DEFAULT FALSE,
+ ADD COLUMN applied_uid VARCHAR(64),
+ ADD COLUMN restored_uid VARCHAR(64);

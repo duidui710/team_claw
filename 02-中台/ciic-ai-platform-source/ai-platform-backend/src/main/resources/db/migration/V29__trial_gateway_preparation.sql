@@ -1,0 +1,5 @@
+CREATE TABLE trial_gateway_preparation (
+ revision_id VARCHAR(64) PRIMARY KEY,
+ operation_id VARCHAR(64) NOT NULL UNIQUE,
+ created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;

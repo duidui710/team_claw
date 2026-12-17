@@ -1,0 +1,1 @@
+import{R as f}from"./vendor-element-DUuIRUsp.js";function s(a){const n=f(!1);let e=0;function o(r){e++,r.dataTransfer?.types?.includes("Files")&&(n.value=!0)}function t(){e--,e<=0&&(e=0,n.value=!1)}function u(r){e=0,n.value=!1,a(r)}return{isDragging:n,onDragEnter:o,onDragLeave:t,onDrop:u}}export{s as u};

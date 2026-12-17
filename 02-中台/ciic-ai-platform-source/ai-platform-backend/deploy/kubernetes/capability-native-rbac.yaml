@@ -1,0 +1,48 @@
+# Example: dedicated gateway namespace. Review names against deployment configuration before applying.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ai-platform-manager
+  namespace: ai-platform-gateway
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ai-platform-capability-manager
+  namespace: ai-platform-gateway
+rules:
+  - apiGroups: [""]
+    resources: [services]
+    verbs: [get, list]
+  - apiGroups: [""]
+    resources: [configmaps]
+    resourceNames: [higress-config]
+    verbs: [get, update]
+  # Kubernetes RBAC cannot restrict create by resourceNames; use a dedicated namespace.
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses]
+    verbs: [get, list, create, update, delete]
+  - apiGroups: [extensions.higress.io]
+    resources: [wasmplugins]
+    # AI pool proxy resources are revision-scoped and require create/delete.
+    # Prefix filtering is unavailable in RBAC; the adapter enforces ownership.
+    verbs: [get, list, create, update, delete]
+  - apiGroups: [networking.higress.io]
+    resources: [mcpbridges]
+    resourceNames: [default]
+    verbs: [get, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ai-platform-capability-manager
+  namespace: ai-platform-gateway
+subjects:
+  - kind: ServiceAccount
+    name: ai-platform-manager
+    namespace: ai-platform-gateway
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ai-platform-capability-manager

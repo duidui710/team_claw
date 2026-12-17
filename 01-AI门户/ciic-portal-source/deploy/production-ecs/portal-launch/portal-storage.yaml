@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mateclaw-prod-data
+  labels:
+    portal-release: production-20261026
+spec:
+  capacity:
+    storage: 60Gi
+  volumeMode: Filesystem
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: mateclaw
+    name: mateclaw-prod-data
+  local:
+    path: /data/mateclaw-prod
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [mateclaw-prod-worker1]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mateclaw-prod-data
+  namespace: mateclaw
+  labels:
+    portal-release: production-20261026
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: ""
+  volumeName: mateclaw-prod-data
+  resources:
+    requests:
+      storage: 60Gi

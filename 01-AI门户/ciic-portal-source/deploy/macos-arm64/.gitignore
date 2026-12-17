@@ -1,0 +1,4 @@
+.env
+app.jar
+SHA256SUMS
+BUILD_INFO.json

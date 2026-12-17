@@ -1,0 +1,42 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "mateclaw-server"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "initContainers": [
+          {
+            "name": "logout-origin-patch",
+            "$patch": "delete"
+          }
+        ],
+        "volumes": [
+          {
+            "name": "logout-origin-code",
+            "$patch": "delete"
+          },
+          {
+            "name": "logout-origin-jar",
+            "$patch": "delete"
+          }
+        ],
+        "containers": [
+          {
+            "name": "mateclaw-server",
+            "image": "mateclaw/mateclaw-server:1.8.0-prod-20261201",
+            "imagePullPolicy": "IfNotPresent",
+            "volumeMounts": [
+              {
+                "mountPath": "/app/app.jar",
+                "$patch": "delete"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+ALTER TABLE mate_user ADD COLUMN department VARCHAR(100);
+ALTER TABLE mate_user ADD COLUMN job_title VARCHAR(100);

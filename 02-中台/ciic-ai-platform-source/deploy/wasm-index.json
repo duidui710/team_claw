@@ -1,0 +1,122 @@
+{
+  "PLATFORM_DATA_MASKING_PLUGIN_URL": {
+    "path": "owned/f0cf4785fec639e3d97350913b2e319fc5e1e7272183a21311493690577f2768.wasm",
+    "sha256": "f0cf4785fec639e3d97350913b2e319fc5e1e7272183a21311493690577f2768"
+  },
+  "PLATFORM_ERROR_RESPONSE_PLUGIN_URL": {
+    "path": "owned/592e3cc68061db0802d80ba125652a36ea3582b5904132c3f9c82fbaf4b1b640.wasm",
+    "sha256": "592e3cc68061db0802d80ba125652a36ea3582b5904132c3f9c82fbaf4b1b640"
+  },
+  "PLATFORM_GATEWAY_ERROR_PLUGIN_URL": {
+    "path": "owned/23683c416ca58dfa58c529ef08ab0f7d96cdd2441ccc6b9907610694d28a298a.wasm",
+    "sha256": "23683c416ca58dfa58c529ef08ab0f7d96cdd2441ccc6b9907610694d28a298a"
+  },
+  "PLATFORM_IP_ACCESS_PLUGIN_URL": {
+    "path": "plugins/ip-restriction/2.0.3/plugin.wasm",
+    "sha256": "93e82237eb04bb0c6732e9c1c42c5d6eedc696ede2b2ecdd17e24ebc43a3af92"
+  },
+  "PLATFORM_LIMIT_REQUEST_PLUGIN_URL": {
+    "path": "plugins/cluster-key-rate-limit/2.0.3/plugin.wasm",
+    "sha256": "29dc24d749734a73ffc17b52660bde74123f64d89781dee75ef9292cf7d5059a"
+  },
+  "PLATFORM_LIMIT_STATISTICS_PLUGIN_URL": {
+    "path": "plugins/ai-statistics/2.0.3/plugin.wasm",
+    "sha256": "cf38eee4757ebce2605747207ae078e5b65ef576a28fad78fe215460945294fd"
+  },
+  "PLATFORM_LIMIT_TOKEN_PLUGIN_URL": {
+    "path": "plugins/ai-token-ratelimit/2.0.3/plugin.wasm",
+    "sha256": "5582b3b9115712c2edbd60270f31b81ef704f41ef079e6c579bf5fdad3b3ea6a"
+  },
+  "PLATFORM_LOCAL_RATE_LIMIT_PLUGIN_URL": {
+    "path": "owned/094192da73ede867eac11edf3f2bd2d4463d05d1cbfb1976f9b062ece809d998.wasm",
+    "sha256": "094192da73ede867eac11edf3f2bd2d4463d05d1cbfb1976f9b062ece809d998"
+  },
+  "PLATFORM_MCP_METADATA_PLUGIN_URL": {
+    "path": "plugins/json-converter/2.0.3/plugin.wasm",
+    "sha256": "8d6a84172ea290a890057b1eabf2a9d4fdb86b3a7b92df7bb07d9c3a9a76ebe8"
+  },
+  "PLATFORM_MESSAGE_TRANSFORM_PLUGIN_URL": {
+    "path": "plugins/transformer/2.0.3/plugin.wasm",
+    "sha256": "7296497f7dc1389bd7e98b931addf9b182e38f030a0dc16ea5e03d4cc7c8a47c"
+  },
+  "PLATFORM_NATIVE_AI_LOAD_PLUGIN_URL": {
+    "path": "owned/e668c800ed7694257c08de71cfc4cffb24e19b40ac2d374b9eb8062edcf33c05.wasm",
+    "sha256": "e668c800ed7694257c08de71cfc4cffb24e19b40ac2d374b9eb8062edcf33c05"
+  },
+  "PLATFORM_NATIVE_AI_PROXY_PLUGIN_URL": {
+    "path": "owned/8f5b2dcaac2cc867922d345fa6fd46363b004fea59b2619da4c6b602bbbdfaf3.wasm",
+    "sha256": "8f5b2dcaac2cc867922d345fa6fd46363b004fea59b2619da4c6b602bbbdfaf3"
+  },
+  "PLATFORM_NATIVE_AI_SESSION_PLUGIN_URL": {
+    "path": "owned/a3af2279cb058b2356650b93d0c5b48b4a405035815b29d0c25129c40b352d99.wasm",
+    "sha256": "a3af2279cb058b2356650b93d0c5b48b4a405035815b29d0c25129c40b352d99"
+  },
+  "PLATFORM_NATIVE_AUTH_BOUNDARY_PLUGIN_URL": {
+    "path": "owned/014c5ab2665f0368c418d69e5236481642ef963b1cd9977f82be97a907d96dc3.wasm",
+    "sha256": "014c5ab2665f0368c418d69e5236481642ef963b1cd9977f82be97a907d96dc3"
+  },
+  "PLATFORM_NATIVE_CAPTURE_PLUGIN_URL": {
+    "path": "owned/0ea1ce0d49e41f49978f49352a6068603ae201c5d671f83d0d2c9266e729902f.wasm",
+    "sha256": "0ea1ce0d49e41f49978f49352a6068603ae201c5d671f83d0d2c9266e729902f"
+  },
+  "PLATFORM_NATIVE_EXISTING_GRANT_VALIDITY_PLUGIN_URL": {
+    "path": "owned/3a553339dbb723168f741c6c0bd7965409b1e4b92d492af8dafcf4eb838f38a0.wasm",
+    "sha256": "3a553339dbb723168f741c6c0bd7965409b1e4b92d492af8dafcf4eb838f38a0"
+  },
+  "PLATFORM_NATIVE_GRANT_VALIDITY_PLUGIN_URL": {
+    "path": "owned/06db393df5edda6a4d284d542278ca12cb5cec1e0af1e00b060fa2eaac0adcf4.wasm",
+    "sha256": "06db393df5edda6a4d284d542278ca12cb5cec1e0af1e00b060fa2eaac0adcf4"
+  },
+  "PLATFORM_NATIVE_MCP_REST_PLUGIN_URL": {
+    "path": "owned/7fd30274ecd5d52b5f3ec831368425b299a752f0565f4e8563f27cb82f07c687.wasm",
+    "sha256": "7fd30274ecd5d52b5f3ec831368425b299a752f0565f4e8563f27cb82f07c687"
+  },
+  "PLATFORM_NATIVE_MODEL_BALANCER_URL": {
+    "path": "plugins/ai-load-balancer/2.0.3/plugin.wasm",
+    "sha256": "e668c800ed7694257c08de71cfc4cffb24e19b40ac2d374b9eb8062edcf33c05"
+  },
+  "PLATFORM_OPERATION_SELECTOR_PLUGIN_URL": {
+    "path": "owned/435d4fece9b0f8a0976427330245d3a9b7ee3a9ad5e59fad8d498b8cf7152ec8.wasm",
+    "sha256": "435d4fece9b0f8a0976427330245d3a9b7ee3a9ad5e59fad8d498b8cf7152ec8"
+  },
+  "PLATFORM_PATH_REWRITE_PLUGIN_URL": {
+    "path": "owned/8bb0d99457f4bc698fa77bc54b47448bd303552c80ca7397321743e57b11abb7.wasm",
+    "sha256": "8bb0d99457f4bc698fa77bc54b47448bd303552c80ca7397321743e57b11abb7"
+  },
+  "PLATFORM_REQUEST_BLOCKING_PLUGIN_URL": {
+    "path": "plugins/request-block/2.0.0/plugin.wasm",
+    "sha256": "d6f92128712592f456d3381169b128fa00ae971c7f34b1531dbf1f619c3d12bd"
+  },
+  "PLATFORM_REQUEST_VALIDATION_PLUGIN_URL": {
+    "path": "owned/e3c3ca8c79f5583b075c2c7000a5511055d09e656dcc5376ba5d0dec552a81be.wasm",
+    "sha256": "e3c3ca8c79f5583b075c2c7000a5511055d09e656dcc5376ba5d0dec552a81be"
+  },
+  "PLATFORM_RESPONSE_CACHE_PLUGIN_URL": {
+    "path": "owned/1950abe08066b5eabb4424c81433a17acc2bee2714ca449ca771e407c6269c41.wasm",
+    "sha256": "1950abe08066b5eabb4424c81433a17acc2bee2714ca449ca771e407c6269c41"
+  },
+  "PLATFORM_SCOPED_GOVERNANCE_PLUGIN_URL": {
+    "path": "owned/b094fc4283a0a157be1251b85dfa31d3603293fe875ccc4e9f222ef5ef509a28.wasm",
+    "sha256": "b094fc4283a0a157be1251b85dfa31d3603293fe875ccc4e9f222ef5ef509a28"
+  },
+  "PLATFORM_STATIC_RESPONSE_PLUGIN_URL": {
+    "path": "owned/bbd9efc8c34bfeea68bea7bd60e0bb094736f57051dd79b5d71c1ae8784c6b16.wasm",
+    "sha256": "bbd9efc8c34bfeea68bea7bd60e0bb094736f57051dd79b5d71c1ae8784c6b16"
+  },
+  "PLATFORM_TOKEN_QUOTA_PLUGIN_URL": {
+    "path": "owned/3f90b5ba3931a362e0e63bfcea46cb8212cece6143e53e36749cc71f0c6dc277.wasm",
+    "sha256": "3f90b5ba3931a362e0e63bfcea46cb8212cece6143e53e36749cc71f0c6dc277"
+  },
+  "PLATFORM_TRAFFIC_TAG_PLUGIN_URL": {
+    "path": "plugins/traffic-tag/2.0.3/plugin.wasm",
+    "sha256": "be27f71a7ab459fcf038c50fc86e057ed2128254b769420dcbb7ffeba502fcb2"
+  },
+  "PLATFORM_TRIAL_PLUGIN_URL": {
+    "path": "owned/2c188d63538fa9bedf50792677e04dc7980933cd745af7790b28f80c882dfdcd.wasm",
+    "sha256": "2c188d63538fa9bedf50792677e04dc7980933cd745af7790b28f80c882dfdcd"
+  },
+  "PLATFORM_UPSTREAM_MODEL_PLUGIN_URL": {
+    "path": "owned/69f4c801eae2ee0c59d409eb9dfbc37981329fc0dbaa51c07f38094fcb691862.wasm",
+    "sha256": "69f4c801eae2ee0c59d409eb9dfbc37981329fc0dbaa51c07f38094fcb691862"
+  }
+}

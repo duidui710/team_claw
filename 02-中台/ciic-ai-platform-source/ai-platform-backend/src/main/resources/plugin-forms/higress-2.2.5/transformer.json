@@ -1,0 +1,69 @@
+{
+  "components": {
+    "schemas": {
+      "transformRule": {
+        "title": "转换字段",
+        "type": "object",
+        "properties": {
+          "key": {
+            "title": "字段名",
+            "type": "string"
+          },
+          "oldKey": {
+            "title": "原字段名",
+            "type": "string"
+          },
+          "newKey": {
+            "title": "新字段名",
+            "type": "string"
+          },
+          "newValue": {
+            "title": "替换值",
+            "type": "string"
+          },
+          "value": {
+            "title": "添加值",
+            "type": "string"
+          },
+          "appendValue": {
+            "title": "追加值",
+            "type": "string"
+          },
+          "fromKey": {
+            "title": "来源字段",
+            "type": "string"
+          },
+          "toKey": {
+            "title": "目标字段",
+            "type": "string"
+          },
+          "strategy": {
+            "title": "去重策略",
+            "type": "string"
+          },
+          "value_type": {
+            "title": "值类型",
+            "type": "string",
+            "enum": [
+              "object",
+              "boolean",
+              "number",
+              "string"
+            ]
+          },
+          "host_pattern": {
+            "title": "请求主机匹配规则",
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  "properties": {
+    "reroute": {
+      "title": "转换后重新选择路由",
+      "type": "boolean"
+    }
+  }
+}

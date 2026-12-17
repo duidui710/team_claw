@@ -1,0 +1,1 @@
+function u(t){return t.find(n=>String(n.id)==="1000000001")||t.find(n=>(n.tags||"").split(",").map(i=>i.trim()).includes("default"))||t[0]||null}function e(t){const n=u(t);return n?[n]:[]}export{e as o,u as p};

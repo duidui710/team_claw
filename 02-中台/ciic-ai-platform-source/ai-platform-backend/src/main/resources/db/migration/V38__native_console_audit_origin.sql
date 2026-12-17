@@ -1,0 +1,3 @@
+ALTER TABLE audit_event
+ ADD COLUMN operation_origin VARCHAR(32) NOT NULL DEFAULT 'PLATFORM_API',
+ ADD COLUMN origin_principal VARCHAR(128) NULL;

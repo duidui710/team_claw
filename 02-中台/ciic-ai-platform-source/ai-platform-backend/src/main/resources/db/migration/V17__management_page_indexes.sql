@@ -1,0 +1,9 @@
+CREATE INDEX application_page ON application(created_at,id);
+CREATE INDEX revision_page ON capability_revision(capability_id,created_at,id);
+CREATE INDEX grant_app_page ON capability_grant(app_id,created_at,id);
+CREATE INDEX grant_cap_page ON capability_grant(capability_id,created_at,id);
+CREATE INDEX grant_page ON capability_grant(created_at,id);
+CREATE INDEX operation_app_page ON operation(app_id,created_at,id);
+CREATE INDEX operation_page ON operation(created_at,id);
+CREATE INDEX capability_operation_page ON capability_job(created_at,id);
+CREATE INDEX capability_operation_cap_page ON capability_job(capability_id,created_at,id);

@@ -1,0 +1,7 @@
+{
+  "clientId": "example-directory",
+  "name": "目录接入示例",
+  "kind": "SERVICE",
+  "redirectUris": [],
+  "scopes": ["directory.read", "identity.state.read", "changes.read"]
+}

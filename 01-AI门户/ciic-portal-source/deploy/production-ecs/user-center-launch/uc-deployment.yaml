@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-center-server
+  namespace: mateclaw
+  labels:
+    app.kubernetes.io/managed-by: uc-prod-stage
+spec:
+  # Single replica by design: bootstrap client registration and directory
+  # state transitions are not verified for concurrent mixed-version pods.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: user-center-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: user-center-server
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: mateclaw-prod-worker1
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: user-center-server
+          # Offline cluster: image is imported via ctr on the worker, never pulled.
+          image: docker.io/mateclaw/user-center-server:1.8.0-prod-20261210-r3
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 19090
+          envFrom:
+            - configMapRef:
+                name: user-center-config
+            - secretRef:
+                name: user-center-prod-settings
+          env:
+            # Reuse the portal's PolarDB account (same mateclaw_prod schema,
+            # uc_-prefixed tables). Proven to hold Flyway DDL privileges.
+            - name: UC_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mateclaw-secrets
+                  key: DB_USERNAME
+            - name: UC_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mateclaw-secrets
+                  key: DB_PASSWORD
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          startupProbe:
+            httpGet:
+              path: /ucenter/actuator/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /ucenter/actuator/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /ucenter/actuator/health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          volumeMounts:
+            # Same PolarDB CA truststore as the portal (VERIFY_IDENTITY).
+            - name: db-ca
+              mountPath: /db-ca
+              readOnly: true
+      volumes:
+        - name: db-ca
+          configMap:
+            name: mateclaw-db-ca

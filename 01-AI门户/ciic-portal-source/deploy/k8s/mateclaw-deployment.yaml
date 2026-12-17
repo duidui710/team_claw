@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mateclaw-server
+spec:
+  # SSE state and several caches are process-local. Keep one replica until
+  # session affinity/shared runtime state is designed and verified.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mateclaw-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mateclaw-server
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: mateclaw-server
+          image: mateclaw/mateclaw-server
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 18088
+          envFrom:
+            - configMapRef:
+                name: mateclaw-config
+            - secretRef:
+                name: mateclaw-secrets
+          env:
+            # AdminCredentialInitializer reads the Spring property
+            # mateclaw.bootstrap.admin-password. Keep the externally documented
+            # Secret key while mapping it to Spring's canonical env name.
+            - name: MATECLAW_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mateclaw-secrets
+                  key: MATECLAW_ADMIN_PASSWORD
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop:
+                - ALL
+          startupProbe:
+            httpGet:
+              path: /portal/actuator/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 18
+          readinessProbe:
+            httpGet:
+              path: /portal/actuator/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /portal/actuator/health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "2"
+              memory: 4Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: browser-shm
+              mountPath: /dev/shm
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mateclaw-data
+        - name: browser-shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

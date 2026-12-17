@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mateclaw-config
+data:
+  DB_HOST: mateclaw-mysql
+  DB_PORT: "3306"
+  DB_NAME: mateclaw
+  DB_USE_SSL: "false"
+  # Local MySQL 8 uses caching_sha2_password without TLS. This is only for the
+  # disposable Kind smoke-test database; production PolarDB-X keeps its safer
+  # vendor-provided JDBC/SSL settings.
+  DB_JDBC_URL: "jdbc:mysql://mateclaw-mysql:3306/mateclaw?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&connectTimeout=10000&socketTimeout=30000&useServerPrepStmts=true&cachePrepStmts=true"
+  MATECLAW_CORS_ALLOWED_ORIGINS: http://localhost:18080
+  MATECLAW_PUBLIC_BASE_URL: http://localhost:18080
+  MATECLAW_TRUST_FORWARDED_HEADERS: "false"

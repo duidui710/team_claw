@@ -1,0 +1,75 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mateclaw-db-login-preflight
+  namespace: mateclaw
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: mateclaw-prod-worker1
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: probe
+          image: registry.example.com/mateclaw/mateclaw-server:1.8.0-polardbx-ciic-ai-20261023-isolation
+          imagePullPolicy: Never
+          command: [python3, -B, -u, -c]
+          args:
+            - |
+              import os,zipfile
+              with zipfile.ZipFile('/app/app.jar') as jar:
+                  drivers=[n for n in jar.namelist() if n.startswith('BOOT-INF/lib/mysql-connector-j-') and n.endswith('.jar')]
+                  assert len(drivers)==1,'Expected exactly one packaged JDBC driver'
+                  with open('/tmp/mysql-driver.jar','wb') as output: output.write(jar.read(drivers[0]))
+              os.execvp('java',['java','-Xms32m','-Xmx128m','-cp','/probe:/tmp/mysql-driver.jar','DbPreflight'])
+          env:
+            - name: DB_JDBC_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: mateclaw-config
+                  key: DB_JDBC_URL
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mateclaw-secrets
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mateclaw-secrets
+                  key: DB_PASSWORD
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 384Mi
+          volumeMounts:
+            - name: probe
+              mountPath: /probe
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: probe
+          configMap:
+            name: mateclaw-db-preflight-code
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

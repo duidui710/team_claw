@@ -1,0 +1,2 @@
+# Fixed to the locally validated runtime; group deployment BOM still requires validation.
+cryptography==48.0.0

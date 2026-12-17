@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-center-server
+spec:
+  # Token/session state lives in PostgreSQL (spring-session-jdbc), but the
+  # instance bootstrap (client registration V6) is not safe to run
+  # concurrently from two instances of different versions. Keep one replica
+  # until the upgrade path is verified, mirroring mateclaw-server.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: user-center-server
+  template:
+    metadata:
+      annotations:
+        ciic.mateclaw/test-baseline: "20261201-integrated-logout"
+      labels:
+        app.kubernetes.io/name: user-center-server
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: user-center-server
+          image: mateclaw/user-center-server
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 19090
+          envFrom:
+            - configMapRef:
+                name: user-center-config
+            - secretRef:
+                name: user-center-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop:
+                - ALL
+          startupProbe:
+            httpGet:
+              path: /ucenter/actuator/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 18
+          readinessProbe:
+            httpGet:
+              path: /ucenter/actuator/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /ucenter/actuator/health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "500m"
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi

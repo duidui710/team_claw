@@ -1,0 +1,56 @@
+生产 ECS 集群首次安装包（非应用包）
+
+限定节点：
+10.13.7.213 mateclaw-prod-control
+10.13.7.214 mateclaw-prod-worker1
+10.13.7.215 mateclaw-prod-worker2
+
+前置：Alibaba Cloud Linux 3、x86_64、/dev/vdb 已挂载 /data、cgroup v2、
+时间同步、Swap 关闭、主机准备已完成。用户已确认三台均完成该准备。
+不关闭防火墙或 SELinux，不升级内核/glibc，不格式化、不重启、不自动 reset。
+若脚本发现不兼容或已有安装会停止，保留输出，不盲目反复运行。
+安装前先执行事务预演，检测到基础包降级或删除会中止，不强行降级。
+旧版构建容器与实际ECS的软件版本可能不同；若现场被此保护拦截，需针对
+当前版本补充官方系统依赖，不跳过保护，不降级glibc/systemd等基础组件。
+
+一、上传与节点安装
+将本目录外的 tar.gz 和对应 .sha256 完整上传到三台各自的 /data，分别执行：
+  cd /data
+  sha256sum -c k8s-production-1.36.5-linux-amd64.tar.gz.sha256
+  tar -xzf k8s-production-1.36.5-linux-amd64.tar.gz
+  cd k8s-production-1.36.5-linux-amd64
+  bash install-node.sh
+先在213确认 NODE_INSTALLATION_OK，再在214、215安装。
+首次安装后 kubelet 尚未加入集群，未正常运行不一定是安装失败。
+运行时使用 /data/containerd；实际首次安装与节点联通仍须现场验证。
+
+二、控制节点初始化（节点安装完成且网络已审批后才做）
+确认公司网络没有使用192.168.0.0/16（Pod）及10.96.0.0/12（Service）。
+仅检查本机直连路由不足以证明全公司无冲突；不确定时由网络管理员确认。
+如需更换网段，必须同步审查 kubeadm-init.yaml 和 Calico 地址池，再重新校验。
+仅在213：
+  cd /data/k8s-production-1.36.5-linux-amd64
+  NETWORK_RANGES_APPROVED=yes bash init-control.sh
+保存输出的 kubeadm join 命令，在214、215分别运行。Token不发聊天、不进Git。
+不要在工作节点执行 init；不要重新初始化已存在的集群。
+
+网络：节点间开放所需通信，仅限这三台和获批运维来源，不对公网开放：
+- TCP6443：工作节点/获批运维到213的API。
+- TCP10250：控制节点到各节点kubelet。
+- UDP4789：三台之间双向，Calico VXLAN；本包关闭IP-in-IP及BGP后端。
+- etcd TCP2379/2380仅控制平面内部；不开放公网。
+- 应用NodePort和正式网关另行按指定端口/来源审批，不开放整个端口范围。
+宿主机安全组、ACL、路由和主机防火墙需同时匹配。公网不能访问API/etcd/kubelet。
+
+三、验收
+213执行 kubectl get nodes -o wide，三台都应 Ready。
+检查 kube-system Pod、跨节点Pod通信及DNS，再部署应用。
+本包为单控制节点，非高可用集群；应用先单副本，本地数据不自动跨节点复制。
+
+验证边界：本地RPM签名和断网依赖事务检查、运行时二进制/配置加载已验证；
+不等于已在真实ECS安装通过，不是整集群安全验收，不包含完整漏洞扫描。
+镜像来源/本地内容摘要记录在image-provenance.json；未声明已验证厂商镜像签名。
+镜像标签是离线导入引用，不应自动替换成未经审核的其他镜像。
+
+不含门户应用镜像、数据库、业务数据或真实凭据。新生产数据库正常初始化，
+不使用测试库恢复脚本。不要把测试的Secret、主机名、IP、存储绑定复制过来。

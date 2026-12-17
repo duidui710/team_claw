@@ -1,0 +1,9 @@
+package com.ciic.platform;
+import java.util.*;import org.junit.jupiter.api.*;import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;import static org.junit.jupiter.api.Assertions.*;
+@EnabledIfEnvironmentVariable(named="RUN_CAPTURE_PLAN_DB_TEST",matches="true") class NativeConsolePassthroughDatabaseTest {
+ ConsoleRouteWriteDatabaseTest fixture;NativeConsolePassthrough passthrough;
+ @BeforeEach void setup()throws Exception{fixture=new ConsoleRouteWriteDatabaseTest();fixture.setup();passthrough=new NativeConsolePassthrough(fixture.ops);}
+ @AfterEach void close(){fixture.close();}
+ @Test void legacyNativeMutationKeepsResponseAndJournalsEncryptedInput(){var reply=passthrough.execute(fixture.f.actor,"_hi_sess=fixture","POST","/v1/legacy-config",Map.of("password","native-fixture-secret"));assertEquals(200,reply.status());assertTrue(Boolean.TRUE.equals(reply.document().get("success")));var row=fixture.f.db.queryForMap("SELECT * FROM console_native_attempt WHERE actor_id=?",fixture.f.actor);assertEquals("SUCCEEDED",row.get("state"));assertFalse(row.get("encrypted_desired").toString().contains("native-fixture-secret"));assertTrue(fixture.f.vault.decrypt(row.get("encrypted_desired").toString(),row.get("id")+":desired").contains("native-fixture-secret"));}
+ @Test void nonAdminAndTraversalAreRejectedBeforeNativeExecution(){assertThrows(ApiException.class,()->passthrough.execute(fixture.f.actor,"_hi_sess=fixture","PUT","/v1/%2e%2e/user",Map.of()));fixture.f.db.update("UPDATE platform_user SET role='USER' WHERE id=?",fixture.f.actor);assertThrows(ApiException.class,()->passthrough.execute(fixture.f.actor,"_hi_sess=fixture","POST","/v1/legacy-config",Map.of()));assertEquals(0,fixture.f.db.queryForObject("SELECT COUNT(*) FROM console_native_attempt WHERE actor_id=?",Integer.class,fixture.f.actor));}
+}

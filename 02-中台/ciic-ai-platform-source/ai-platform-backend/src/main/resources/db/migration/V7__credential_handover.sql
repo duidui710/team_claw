@@ -1,0 +1,2 @@
+ALTER TABLE operation ADD COLUMN handover_seconds INT NOT NULL DEFAULT 60, ADD COLUMN retire_at TIMESTAMP(6) NULL;
+UPDATE operation SET execution_phase='INSTALL' WHERE kind='KEY_CHANGE' AND state IN ('ACCEPTED','PLANNING','RETRY_WAIT');

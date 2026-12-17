@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mateclaw
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - pvc.yaml
+  - mateclaw-deployment.yaml
+  - mateclaw-service.yaml
+  - searxng-deployment.yaml
+  - searxng-service.yaml
+  - user-center-configmap.yaml
+  # user-center-secret.yaml is applied manually (kubectl apply -f
+  # user-center-secret.example.yaml after filling real values) so that a
+  # `kustomize build` never renders placeholder credentials.
+  - user-center-deployment.yaml
+  - user-center-service.yaml
+images:
+  - name: mateclaw/mateclaw-server
+    newName: mateclaw/mateclaw-server
+    newTag: 1.8.0-prod-20261201
+  - name: mateclaw/searxng
+    newName: registry.example.com/mateclaw/searxng
+    newTag: 2026.7.28
+  - name: mateclaw/user-center-server
+    newName: docker.io/mateclaw/user-center-server
+    newTag: 1.8.0-prod-20261201

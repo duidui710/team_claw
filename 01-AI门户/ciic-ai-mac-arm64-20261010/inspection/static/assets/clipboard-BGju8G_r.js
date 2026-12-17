@@ -1,0 +1,1 @@
+async function a(e){if(navigator.clipboard)return navigator.clipboard.writeText(e);const o=document.createElement("textarea");o.value=e,o.style.position="fixed",o.style.left="-9999px",document.body.appendChild(o),o.select();const t=document.execCommand("copy");if(document.body.removeChild(o),!t)throw new Error("Clipboard copy command failed")}export{a as c};

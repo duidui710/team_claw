@@ -1,0 +1,48 @@
+{
+  "backend": {
+    "namespace": "ai-platform",
+    "gatewayNamespace": "ai-platform-gateway",
+    "image": "registry.example.invalid/ai-platform/backend@sha256:REPLACE_WITH_BUILT_IMAGE_DIGEST",
+    "clusterId": "group-private-cloud",
+    "ingressClass": "ai-platform-higress",
+    "managedBy": "ai-platform",
+    "gatewayOrigin": "https://gateway.example.invalid",
+    "databaseUrl": "jdbc:mysql://polardb.example.invalid:3306/ai_platform?serverTimezone=UTC&sslMode=VERIFY_IDENTITY",
+    "databaseUser": "platform",
+    "ossEndpoint": "https://oss.example.invalid",
+    "ossBucket": "ai-platform-content",
+    "secretName": "ai-platform-secrets",
+    "gatewayCaConfigMap": "gateway-ca",
+    "paasCaConfigMap": "paas-trust",
+    "authPlugin": "key-auth.internal",
+    "capturePlugin": "platform-call-recorder",
+    "bridgeName": "default",
+    "governanceRedisHost": "redis.group.example.invalid",
+    "governanceRedisPort": "6379",
+    "governanceRedisSecretName": "ai-platform-redis",
+    "governanceRedisSecretKey": "password",
+    "controllerRegistryOrigin": "http://higress-controller.ai-platform-gateway.svc:15014"
+  },
+  "collector": {
+    "namespace": "ai-platform",
+    "image": "registry.example.invalid/ai-platform/collector@sha256:REPLACE_WITH_BUILT_IMAGE_DIGEST",
+    "secretName": "ai-platform-capture",
+    "backendCaConfigMap": "backend-ca",
+    "backendEventUrl": "https://internal-backend.example.invalid/internal/v1/call-events",
+    "storageClass": "REPLACE_WITH_GROUP_PERSISTENT_STORAGE_CLASS",
+    "profileSync": true
+  },
+  "webImage": "registry.example.invalid/ai-platform/frontend@sha256:REPLACE_WITH_BUILT_IMAGE_DIGEST",
+  "marketOrigin": "https://market.group.example.invalid",
+  "consolePublicOrigin": "https://console.group.example.invalid",
+  "consoleInternalOrigin": "http://higress-console.ai-platform-gateway.svc:8080",
+  "nativeConsoleSecret": "ai-platform-console-auth",
+  "wasmOrigin": "https://wasm.group.example.invalid",
+  "clusterDomain": "cluster.local",
+  "gatewaySelector": {
+    "app": "higress-gateway"
+  },
+  "gatewayCaptureSecret": "ai-platform-gateway-capture",
+  "nativeModelDispatch": null,
+  "nativeCaptureRoutes": []
+}

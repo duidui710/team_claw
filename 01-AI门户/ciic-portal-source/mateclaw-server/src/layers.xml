@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Spring Boot 分层规则（供 spring-boot-maven-plugin 生成 layers.idx）。
+
+  目的：让 Docker / containerd 的层缓存真正生效。默认 fat jar 是单个 400MB+
+  文件，改一行 Java 也会让整个层失效；拆层后：
+    - dependencies（~390MB）：依赖不变就不重新传输
+    - static（~20MB）：只改前端时命中
+    - application（~20MB）：只改后端时命中
+
+  static 放在 application 之前，使后端改动只重写最上面的 application 层，
+  前端改动只重写 static 及其后层。
+-->
+<layers xmlns="http://www.springframework.org/schema/boot/layers"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.springframework.org/schema/boot/layers
+                            https://www.springframework.org/schema/boot/layers/layers-3.2.xsd">
+    <application>
+        <into layer="spring-boot-loader">
+            <include>org/springframework/boot/loader/**</include>
+        </into>
+        <into layer="static">
+            <include>BOOT-INF/classes/static/**</include>
+        </into>
+        <into layer="application" />
+    </application>
+    <dependencies>
+        <into layer="snapshot-dependencies">
+            <include>*:*:*SNAPSHOT</include>
+        </into>
+        <into layer="dependencies" />
+    </dependencies>
+    <layerOrder>
+        <layer>dependencies</layer>
+        <layer>spring-boot-loader</layer>
+        <layer>snapshot-dependencies</layer>
+        <layer>static</layer>
+        <layer>application</layer>
+    </layerOrder>
+</layers>

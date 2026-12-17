@@ -1,0 +1,26 @@
+# Apply with:
+#   kubectl -n mateclaw patch configmap mateclaw-config --type merge --patch-file portal-configmap-patch.yaml
+# Merge updates only the listed keys. DB, search and storage settings are preserved.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mateclaw-config
+  namespace: mateclaw
+data:
+  # All portal endpoints (including actuator probes) are served under /portal;
+  # the SLB routes /portal to NodePort 30080 without stripping the prefix.
+  SERVER_SERVLET_CONTEXT_PATH: "/portal"
+  # Add the opt-in unified-identity profile alongside the existing PolarDB one.
+  SPRING_PROFILES_ACTIVE: "polardbx,user-center"
+  # Portal defers login to the user center and rebuilds redirect_uri from
+  # this explicit public base (no dependency on X-Forwarded-Proto).
+  UC_ISSUER: "https://ai-prod.ciic.com/ucenter"
+  PORTAL_PUBLIC_BASE_URL: "https://ai-prod.ciic.com/portal"
+  # Generated file links use a separate setting from the OIDC client.
+  MATECLAW_PUBLIC_BASE_URL: "https://ai-prod.ciic.com/portal"
+  # Browser Origin contains only scheme and authority, without the /portal context path.
+  MATECLAW_CORS_ALLOWED_ORIGINS: "https://ai-prod.ciic.com"
+  PORTAL_COOKIE_SECURE: "true"
+  # Honor X-Forwarded-* from the TLS-terminating SLB so session/logout
+  # redirects keep the public https scheme (parity with the test cluster).
+  SERVER_FORWARD_HEADERS_STRATEGY: "framework"

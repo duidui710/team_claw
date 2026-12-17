@@ -1,0 +1,13 @@
+package com.ciic.platform;
+import java.util.*;import static com.ciic.platform.CapabilityModels.*;
+/** Optional independent gateway admission; SQL/Redis projection stays outside formal forwarding. */
+final class TokenQuotaNative {
+ final CapabilityNativeAdapter n;TokenQuotaNative(CapabilityNativeAdapter n){this.n=n;}
+ static void validate(TokenQuota q,CapturePlans.Protocol p){if(q!=null&&(q.enabled()==null||p!=CapturePlans.Protocol.MODEL))throw invalid("累计Token配额仅支持MODEL接口，开关必须明确");}
+ static boolean enabled(Interface i){return i.tokenQuota()!=null&&Boolean.TRUE.equals(i.tokenQuota().enabled());}
+ String name(Interface i){return "platform-quota-"+n.hashing.digest(i.interfaceId()).substring(0,32);}
+ static String prefix(String iface){return "platform-quota:{"+new NativeCaptureConfiguration(false,"").digest(iface).substring(0,32)+"}:";}
+ void verifyArtifact(){GovernanceRedisRegistry.requireConfigured(n,"QUOTA_REDIS_UNCONFIGURED");try{new TrialPluginArtifact().verify(n.tokenQuotaPluginUrl);}catch(ApiException e){throw new ApiException(503,"QUOTA_ARTIFACT_UNCONFIGURED","配额固定摘要/ABI文件未通过校验");}}
+ void remove(Map<String,Object> job,Interface i,Runnable lease){boolean seen=enabled(i)||n.catalog.db.queryForList("SELECT snapshot_json FROM capability_revision WHERE capability_id=?",job.get("capability_id")).stream().anyMatch(r->decode(r.get("snapshot_json").toString()).interfaces().stream().anyMatch(old->old.interfaceId().equals(i.interfaceId())&&enabled(old)));if(seen)n.step(job,"quota-remove:"+i.interfaceId(),n.wasm+name(i),c->null,false,lease);}
+ void apply(Map<String,Object> job,Interface i,Runnable lease){if(!enabled(i)){remove(job,i,lease);return;}new TrafficLimitNative(n).ensureRedis(job,lease);var consumers=new TreeMap<String,Object>();for(var grant:n.grants(job))consumers.put(NativeCredentialGateway.consumer((String)grant.get("app_id")),grant.get("app_id"));var cfg=Map.<String,Object>of("routes",Map.of(i.path(),prefix(i.interfaceId())),"consumers",consumers,"redis_service","platform-governance-redis","redis_port",n.limitRedisPort,"redis_password",n.limitRedisPassword,"timeout_ms",50);String path=java.net.URI.create(n.tokenQuotaPluginUrl).getPath();String sha=path.substring(path.length()-69,path.length()-5);var spec=Map.<String,Object>of("url",n.tokenQuotaPluginUrl,"sha256",sha,"priority",500,"failStrategy","FAIL_OPEN","defaultConfigDisable",true,"matchRules",List.of(Map.of("ingress",n.formalNames(i),"configDisable",false,"config",cfg)));n.step(job,"quota:"+i.interfaceId(),n.wasm+name(i),c->n.resource("extensions.higress.io/v1alpha1","WasmPlugin",name(i),(String)job.get("capability_id"),spec,Map.of()),false,lease);}
+}

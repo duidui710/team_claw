@@ -1,0 +1,8 @@
+*
+!dist/
+!dist/**
+!deploy/
+!deploy/Dockerfile
+!deploy/nginx.conf.template
+!deploy/nginx-main.conf
+!deploy/entrypoint.sh

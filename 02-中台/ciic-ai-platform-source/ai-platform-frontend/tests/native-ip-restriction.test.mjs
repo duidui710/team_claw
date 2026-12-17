@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import ts from 'typescript';
+const source=await fs.readFile(new URL('../src/nativeIpRestriction.ts',import.meta.url),'utf8');
+const code=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+const {readIpRestriction,ipRestrictionFields}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+test('native IP form retains source, list and hidden message while allowing edits',()=>{const f=readIpRestriction({enabled:true,settings:{ip_source_type:'header',ip_header_name:'X-Client-IP',allow:['192.0.2.1'],message:'[已隐藏凭据]'}});f.allow+='\n2001:db8::/32';const out=ipRestrictionFields(f);assert.deepEqual(out.allow,['192.0.2.1','2001:db8::/32']);assert.deepEqual(out.deny,[]);assert.equal(out.message,'[已隐藏凭据]');assert.equal(out.sourceType,'header')});
+test('native IP form rejects unsupported or malformed existing values',()=>{assert.throws(()=>readIpRestriction({settings:{allow:['x\ny']}}),/无法通过此表单/);assert.throws(()=>readIpRestriction({settings:{ip_source_type:'unknown'}}),/无法通过此表单/);assert.throws(()=>ipRestrictionFields({...readIpRestriction({settings:{}}),status:'800'}),/状态码/)});
+test('an enabled rule requires exactly one list while a disabled empty rule can be saved',()=>{const empty={...readIpRestriction({settings:{}}),enabled:true};assert.throws(()=>ipRestrictionFields(empty),/允许名单或拒绝名单/);assert.throws(()=>ipRestrictionFields({...empty,allow:'192.0.2.1',deny:'192.0.2.2'}),/允许名单或拒绝名单/);assert.deepEqual(ipRestrictionFields({...empty,enabled:false}).allow,[])});

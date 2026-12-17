@@ -1,0 +1,20 @@
+{
+  "namespace": "ai-platform",
+  "gatewayNamespace": "ai-platform-gateway",
+  "image": "registry.example.invalid/ai-platform/backend@sha256:REPLACE_WITH_BUILT_IMAGE_DIGEST",
+  "clusterId": "group-private-cloud",
+  "ingressClass": "higress",
+  "managedBy": "ai-platform",
+  "gatewayOrigin": "https://gateway.example.invalid",
+  "databaseUrl": "jdbc:mysql://polardb.example.invalid:3306/ai_platform?serverTimezone=UTC&sslMode=VERIFY_IDENTITY",
+  "databaseUser": "platform",
+  "ossEndpoint": "https://oss.example.invalid",
+  "ossBucket": "ai-platform-content",
+  "secretName": "ai-platform-secrets",
+  "gatewayCaConfigMap": "gateway-ca",
+  "paasCaConfigMap": "paas-trust",
+  "authPlugin": "key-auth.internal",
+  "capturePlugin": "platform-call-recorder",
+  "bridgeName": "default",
+  "aiProxyPluginUrl": "http://higress-plugin-server.ai-platform-gateway.svc/plugins/ai-proxy/2.0.3/plugin.wasm"
+}

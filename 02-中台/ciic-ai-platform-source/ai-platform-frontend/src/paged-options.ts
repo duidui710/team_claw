@@ -1,0 +1,2 @@
+export function mergePageItems<T>(current:T[],incoming:T[],key:(value:T)=>string){const rows=new Map(current.map(value=>[key(value),value]));for(const value of incoming)rows.set(key(value),value);return [...rows.values()]}
+export function pageParameters(search:string,cursor?:string|null){const query=new URLSearchParams({limit:'50'});if(search.trim())query.set('q',search.trim());if(cursor)query.set('cursor',cursor);return query.toString()}

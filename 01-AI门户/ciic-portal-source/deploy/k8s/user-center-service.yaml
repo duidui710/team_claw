@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-center-server
+spec:
+  # Browser-facing entry (login page + upstream IAM callback), exposed via
+  # NodePort alongside mateclaw-server (30080). The SLB terminates TLS and
+  # routes the unified-domain path /ucenter to this NodePort. The redirect_uri
+  # registered with the company IAM therefore uses the public https domain:
+  #   https://test-ai.ciic.com/ucenter/login/upstream/company/callback
+  #   (production: https://ai-prod.ciic.com/ucenter/login/upstream/company/callback)
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: user-center-server
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30090

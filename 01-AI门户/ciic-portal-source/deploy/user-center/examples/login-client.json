@@ -1,0 +1,7 @@
+{
+  "clientId": "example-login",
+  "name": "登录接入示例",
+  "kind": "LOGIN",
+  "redirectUris": ["http://localhost:19102/login/oauth2/code/user-center"],
+  "scopes": ["openid", "profile"]
+}

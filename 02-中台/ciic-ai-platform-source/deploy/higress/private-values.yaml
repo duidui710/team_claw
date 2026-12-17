@@ -1,0 +1,23 @@
+# Official Chart stays unchanged. Per-install registry/namespace values are added by render.py.
+global:
+  enablePluginServer: true
+  enableRedis: false
+  enableIstioAPI: true          # EnvoyFilter for market capture
+  enableGatewayAPI: false       # This baseline uses Ingress; no extra Gateway API CRDs to install
+  createIngressClass: true
+  o11y:
+    enabled: false
+higress-core:
+  gateway:
+    replicas: 2
+    service:
+      type: ClusterIP
+  pluginServer:
+    replicas: 2
+higress-console:
+  ingress:
+    enabled: false
+  certmanager:
+    enabled: false
+  o11y:
+    enabled: false

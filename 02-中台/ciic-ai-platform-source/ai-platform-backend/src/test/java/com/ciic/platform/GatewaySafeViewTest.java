@@ -1,0 +1,19 @@
+package com.ciic.platform;
+import java.util.*;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;
+class GatewaySafeViewTest {
+ @Test void savedCredentialStatusCanBeReadWithoutReturningCredentialValues(){
+  var result=GatewayInventory.map(GatewaySafeView.value("registration",
+      Map.of("hasCredential",1,"credential","Bearer synthetic-key")));
+  assertEquals(true,result.get("hasCredential"));
+  assertEquals(GatewaySafeView.HIDDEN,result.get("credential"));
+  assertEquals(false,GatewaySafeView.value("hasCredential",0));
+  assertEquals(GatewaySafeView.HIDDEN,GatewaySafeView.value("hasCredential","Bearer synthetic-key"));
+ }
+
+ @Test void corsCredentialFlagsAreVisibleButStringsAndActualCredentialsRemainHidden(){assertNull(GatewaySafeView.value("allowCredentials",null));assertEquals(true,GatewaySafeView.value("allowCredentials",true));assertEquals(false,GatewaySafeView.value("allow_credentials",false));assertEquals(GatewaySafeView.HIDDEN,GatewaySafeView.value("allowCredentials","private-token"));assertEquals(GatewaySafeView.HIDDEN,GatewaySafeView.value("credentials",List.of("private-key")));}
+ @Test void completeScopesRetainUsefulValuesWithoutCredentialLeak(){var resource=Map.<String,Object>of("metadata",Map.of("name","test"),"spec",Map.of("priority",100,"defaultConfig",Map.of("requests_per_minute",60,"provider",Map.of("apiTokens",List.of("provider-fixture"))),"matchRules",List.of(Map.of("ingress",List.of("r"),"configDisable",false,"config",Map.of("limit",10,"password","credential-fixture","trial_context_keys",Map.of("/r","signed-context-fixture"))))));String json=CapabilityModels.encode(GatewayInventory.plugin(resource));for(String secret:List.of("provider-fixture","credential-fixture","signed-context-fixture"))assertFalse(json.contains(secret));assertTrue(json.contains("requests_per_minute"));assertTrue(json.contains("limit\":10"));assertTrue(json.contains("ingress"));}
+ @Test void routeDetailsExposeMatcherAndUpstreamHostButNeverAuthorization(){var route=Map.<String,Object>of("metadata",Map.of("name","r","annotations",Map.of("higress.io/match-method","POST","higress.io/exact-match-header-x-higress-llm-model","qwen38","higress.io/upstream-vhost","maas.example","higress.io/request-header-control-update","Authorization Bearer fixture-key","kubectl.kubernetes.io/last-applied-configuration","do-not-show")),"spec",Map.of());String view=CapabilityModels.encode(GatewayInventory.route(route));assertTrue(view.contains("qwen38"));assertTrue(view.contains("maas.example"));assertFalse(view.contains("fixture-key"));assertFalse(view.contains("do-not-show"));}
+ @Test void nestedHeaderTokenAndSignedLinksAreRedacted(){var config=Map.of("transform",Map.of("name","Authorization","value","opaque-fixture"),"token","opaque-token-fixture","callback","https://server/path?token=query-fixture","provider","Bearer bearer-fixture","tokens_per_minute",60);String safe=CapabilityModels.encode(GatewaySafeView.value("configuration",config));for(String secret:List.of("opaque-fixture","opaque-token-fixture","query-fixture","bearer-fixture"))assertFalse(safe.contains(secret),secret);assertTrue(safe.contains("tokens_per_minute\":60"));}
+ @Test void numericTokenRatePoliciesStayEditableWhileActualTokensRemainHidden(){var value=Map.of("policy",Map.of("tokensPerMinute",15,"tokensPerDay",150,"applicationOverrides",Map.of("app",Map.of("tokensPerMinute",3))),"token","private-native-token","tokens",List.of("private-provider-token"),"apiTokenTokensPerMinute",1234567);String safe=CapabilityModels.encode(GatewaySafeView.value("configuration",value));assertTrue(safe.contains("tokensPerMinute\":15"));assertTrue(safe.contains("tokensPerDay\":150"));assertTrue(safe.contains("tokensPerMinute\":3"));assertFalse(safe.contains("private-native-token"));assertFalse(safe.contains("private-provider-token"));assertFalse(safe.contains("1234567"));}
+
+}

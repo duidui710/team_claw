@@ -1,0 +1,50 @@
+{
+  "version": "2.2.5",
+  "images": [
+    {
+      "name": "higress",
+      "source": "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/higress",
+      "digest": "sha256:38663f158d1e9aa8233f268cc3bc4776aaaa5d5e1e15fdde88db0c7a626ef0f4",
+      "platforms": {
+        "linux/amd64": "sha256:92c364bbb298a60356e77d5438b8492283ae468844fde584411e9dc7dfcdb3a1",
+        "linux/arm64": "sha256:d0c662ca30e658a3c3e81ab9baf16fa37de85915c36a12e71837843ccd4c9ed6"
+      }
+    },
+    {
+      "name": "pilot",
+      "source": "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/pilot",
+      "digest": "sha256:10334ca1baf0d8e1f8a97bb47845d6c12d118eda3d330c86a7707aa9f0628aa9",
+      "platforms": {
+        "linux/amd64": "sha256:8b9ebde7fb4f58ae250bf03e7c1865fc08474800f993410a29b3a7b59049048b",
+        "linux/arm64": "sha256:161174848858d3a42d719023815cf53d459e641589a7d0cd4cd775b8319d2ace"
+      }
+    },
+    {
+      "name": "gateway",
+      "source": "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/gateway",
+      "digest": "sha256:a82de493902012ce6b555ecb2244156f3c73824474d67549144a7efa334d0299",
+      "platforms": {
+        "linux/amd64": "sha256:94ffe8340a36f24bef438cd696f623f831ad810c1b862f5215af71db1c82e161",
+        "linux/arm64": "sha256:f6cecc0d97a413c85902b5cba80de9438f9d3acdd8739a71b987149bdcfc1f0e"
+      }
+    },
+    {
+      "name": "console",
+      "source": "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/console",
+      "digest": "sha256:31ccb3eddf5ad36b6a273a147e4ef352e2a15e818cd8467766cceb77bb281d31",
+      "platforms": {
+        "linux/amd64": "sha256:d79e3e3e632f3b6a1c65b2e140bf629418af62066c746753111c3b9a5acc8d6f",
+        "linux/arm64": "sha256:6326d13f2ba0cca66df6886556d3935facedf2f24be46fc081d5699cf85853f8"
+      }
+    },
+    {
+      "name": "plugin-server",
+      "source": "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/plugin-server",
+      "digest": "sha256:ec63c6dfd18e77917faaecfd5fcdebde7e0bc40d42effa3b6d6f77d4f5c2fd40",
+      "platforms": {
+        "linux/amd64": "sha256:6ed3aeb9f23fee0dc5faf42df2feecee9227a22776fe9664f6b3d8607d55c13a",
+        "linux/arm64": "sha256:411d30a8315c5c94839c472f87207dccc476084555d7c2d2373bfd3241e0fd3f"
+      }
+    }
+  ]
+}

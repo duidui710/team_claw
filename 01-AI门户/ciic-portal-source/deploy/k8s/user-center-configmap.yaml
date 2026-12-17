@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-center-config
+# Test environment behind the unified domain (SLB routes /ucenter to NodePort
+# 30090). Production equivalents:
+#   UC_ISSUER=https://ai-prod.ciic.com/ucenter
+#   UC_COOKIE_SECURE=true
+data:
+  # Production runs on the corporate PolarDB-X platform (MySQL dialect);
+  # local development keeps the default PostgreSQL profile.
+  SPRING_PROFILES_ACTIVE: "mysql"
+  # The SLB does not strip /ucenter; the application mounts the same prefix.
+  SERVER_SERVLET_CONTEXT_PATH: "/ucenter"
+  # Public address of this service (unified test domain; SLB routes /ucenter here).
+  UC_ISSUER: "https://test-ai.ciic.com/ucenter"
+  # SLB terminates TLS and reaches the pod over HTTP: trust X-Forwarded-Proto
+  # so the IAM callback restores the saved https authorize request instead of
+  # falling back to a http root redirect.
+  SERVER_FORWARD_HEADERS_STRATEGY: "framework"
+  # Company IAM callback registered with the vendor (must match exactly).
+  UC_COMPANY_REDIRECT_URI: "https://test-ai.ciic.com/ucenter/login/upstream/company/callback"
+  # OAuth2 callback back into the portal under the unified domain.
+  UC_PORTAL_REDIRECT_URI: "https://test-ai.ciic.com/portal/login/oauth2/code/user-center"
+  # HTTPS only behind the WAF/API-gateway/SLB chain.
+  UC_COOKIE_SECURE: "true"
+  # Company IAM is the only business login path for the portal, so it is on by
+  # default in every deployed environment. Requires UC_COMPANY_BASE_URL /
+  # CLIENT_ID / CLIENT_SECRET in the secret: the service fails fast at startup
+  # if any of them is missing.
+  UC_COMPANY_ENABLED: "true"
+  # Verified test MDM ingestion settings; no API key header is required.
+  UC_MDM_ENABLED: "true"
+  UC_MDM_REQUIRE_VERSION: "true"
+  UC_MDM_REQUIRE_API_KEY: "false"
+  UC_FEISHU_ENABLED: "false"
+
+  # Verified test logout chain: portal -> UC -> company IAM GLO -> callback.
+  UC_COMPANY_LOGOUT_ENABLED: "true"
+  UC_COMPANY_LOGOUT_CALLBACK: "https://test-ai.ciic.com/ucenter/logout/company/callback"
+  UC_PORTAL_LOGOUT_REDIRECT: "https://test-ai.ciic.com/portal/login"

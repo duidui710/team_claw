@@ -1,0 +1,22 @@
+# Default identity profile. Runtime does not contain upstream company credentials.
+mateclaw:
+  identity:
+    mode: user-center
+    issuer: ${UC_ISSUER:http://localhost:19090}
+    client-secret: ${PORTAL_IDENTITY_CLIENT_SECRET}
+    directory-secret: ${PORTAL_IDENTITY_DIRECTORY_SECRET}
+    encryption-key: ${PORTAL_IDENTITY_ENCRYPTION_KEY}
+    public-base-url: ${PORTAL_PUBLIC_BASE_URL:http://localhost:5175}
+    cookie-secure: ${PORTAL_COOKIE_SECURE:true}
+  sso:
+    enabled: false
+  mdm:
+    enabled: false
+  cors:
+    allowed-origins: ${PORTAL_PUBLIC_BASE_URL:http://localhost:5175}
+spring:
+  h2:
+    console:
+      enabled: false
+server:
+  forward-headers-strategy: none

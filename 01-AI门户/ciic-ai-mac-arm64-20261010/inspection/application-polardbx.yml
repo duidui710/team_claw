@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    # PolarDB-X provides a MySQL-compatible endpoint. Keep the complete JDBC URL
+    # overridable because the production instance may require vendor-specific
+    # SSL, routing, or connection parameters.
+    url: ${DB_JDBC_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:mateclaw}?useUnicode=true&characterEncoding=UTF-8&useSSL=${DB_USE_SSL:true}&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=false&connectTimeout=10000&socketTimeout=30000&useServerPrepStmts=true&cachePrepStmts=true}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:30}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:30000}
+      idle-timeout: ${DB_IDLE_TIMEOUT_MS:300000}
+      max-lifetime: ${DB_MAX_LIFETIME_MS:600000}
+      initialization-fail-timeout: ${DB_INITIALIZATION_FAIL_TIMEOUT_MS:30000}
+
+  flyway:
+    # Reuse the maintained MySQL migration set. If a real PolarDB-X instance
+    # rejects an advanced migration statement, set DB_FLYWAY_ENABLED=false for
+    # diagnosis only and fix/approve the migration before production rollout.
+    enabled: ${DB_FLYWAY_ENABLED:true}
+    locations:
+      - classpath:db/migration/mysql
+
+  h2:
+    console:
+      enabled: false
+
+mybatis-plus:
+  global-config:
+    db-config:
+      db-type: mysql
+
+mate:
+  wiki:
+    require-allowed-roots: true
+    allowed-source-roots: ${MATE_WIKI_ALLOWED_SOURCE_ROOTS:}
+    watcher-enabled: ${MATE_WIKI_WATCHER_ENABLED:false}
+    watcher-interval-ms: ${MATE_WIKI_WATCHER_INTERVAL_MS:300000}
+
+mateclaw:
+  openapi:
+    expose-ui: ${MATECLAW_OPENAPI_EXPOSE_UI:false}
+

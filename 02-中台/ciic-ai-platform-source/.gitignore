@@ -1,0 +1,39 @@
+# Generated test/build output and local IDE state
+/build/
+**/target/
+**/dist/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/.idea/
+**/.DS_Store
+*.iml
+*.py[cod]
+*.log
+
+# Live environments, working artifacts and credentials are not tracked
+**/runtime/
+**/evidence/
+**/.env*
+**/*.local.*
+**/*.private.*
+**/*.secrets.*
+**/*-private.json
+**/group.settings.json
+*.jar
+*.wasm
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
+*.kubeconfig
+
+# Small official Helm package is required to render the offline deployment.
+!/artifacts/higress/higress-2.2.5.tgz

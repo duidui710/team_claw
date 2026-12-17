@@ -1,0 +1,14 @@
+# MySQL / PolarDB-X deployment profile. Local development stays on the default
+# PostgreSQL profile; production reuses the corporate PolarDB-X platform.
+spring:
+  datasource:
+    # preserveInstants + UTC session keep timestamp(6) columns instant-accurate,
+    # matching the PostgreSQL timestamptz behaviour (Spring Authorization Server
+    # recommendation for MySQL). Keep the URL fully overridable because the
+    # PolarDB-X endpoint may need vendor-specific SSL or routing parameters.
+    url: ${UC_DB_URL:jdbc:mysql://localhost:3306/user_center?preserveInstants=true&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=10000&socketTimeout=30000}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${UC_DB_USERNAME:user_center}
+    password: ${UC_DB_PASSWORD}
+  flyway:
+    locations: classpath:db/migration/mysql

@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mateclaw-config
+data:
+  # All portal endpoints (including actuator probes) are served under /portal;
+  # the SLB routes the unified-domain path /portal to NodePort 30080 without
+  # stripping the prefix. Verified live via printenv + curl on 2026-11-24.
+  SERVER_SERVLET_CONTEXT_PATH: "/portal"
+  # user-center profile activates Goal-2 unified identity (portal defers
+  # login to user-center). Must be removed if deploying standalone mode.
+  SPRING_PROFILES_ACTIVE: "polardbx,user-center"
+  # --- user-center integration (unified test domain, SLB path routing:
+  #   /portal -> NodePort 30080, /ucenter -> NodePort 30090) ---
+  UC_ISSUER: "https://test-ai.ciic.com/ucenter"
+  PORTAL_PUBLIC_BASE_URL: "https://test-ai.ciic.com/portal"
+  PORTAL_COOKIE_SECURE: "true"
+  # Honor X-Forwarded-* from WAF/API-gateway/SLB so OAuth2 {baseUrl} and
+  # redirect_uri are rebuilt with the public https host instead of pod-local IP.
+  SERVER_FORWARD_HEADERS_STRATEGY: "framework"
+  DB_HOST: polardbx.example.internal
+  DB_PORT: "3306"
+  DB_NAME: mateclaw
+  DB_USE_SSL: "true"
+  DB_FLYWAY_ENABLED: "true"
+  DB_POOL_MAX_SIZE: "30"
+  DB_POOL_MIN_IDLE: "5"
+  MATECLAW_CORS_ALLOWED_ORIGINS: https://test-ai.ciic.com
+  MATECLAW_PUBLIC_BASE_URL: https://test-ai.ciic.com/portal
+  # Matches the verified test runtime. Rate limiting uses the SLB peer IP
+  # unless forwarding trust is explicitly re-evaluated and enabled.
+  MATECLAW_TRUST_FORWARDED_HEADERS: "false"
+  MATECLAW_OPENAPI_EXPOSE_UI: "false"
+  MATECLAW_MDM_ENABLED: "false"
+  MATECLAW_MDM_REQUIRE_VERSION: "true"
+  SEARXNG_BASE_URL: http://mateclaw-searxng:8080
+  MATECLAW_BROWSER_ALLOW_PRIVATE_NETWORK: "false"
+  MATECLAW_BROWSER_IGNORE_HTTPS_ERRORS: "false"
+  MATECLAW_SKILL_WORKSPACE_ROOT: /app/data/skills
+  MATE_WIKI_ALLOWED_SOURCE_ROOTS: ""

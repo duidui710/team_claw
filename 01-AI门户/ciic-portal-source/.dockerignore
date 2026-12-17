@@ -1,0 +1,38 @@
+# Git and IDE
+.git
+.idea
+*.iml
+.deploy
+.runtime
+project_*.tar.gz
+
+# Node artifacts
+**/node_modules
+.pnpm-store
+**/dist
+**/.nuxt
+**/.output
+
+# Maven build output (will be rebuilt in Docker)
+**/target
+
+# Desktop / webchat (not needed for server or sites build)
+mateclaw-desktop
+
+# Data and logs
+data
+**/data
+**/logs
+*.log
+*.log.gz
+
+# Misc
+.env
+*.md
+!docs/**/*.md
+!matevip-sites/**/*.md
+!mateclaw-plugin-api/**
+!mateclaw-server/**
+
+# Re-apply generated-output exclusions after the module include rules above.
+mateclaw-server/target

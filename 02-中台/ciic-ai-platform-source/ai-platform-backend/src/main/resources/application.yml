@@ -1,0 +1,140 @@
+server:
+  address: 127.0.0.1
+  port: ${SERVER_PORT:18091}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: strict
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:13307}/${DB_NAME:ai_platform}?serverTimezone=UTC
+    username: ${DB_USER:platform}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 3000
+  session:
+    jdbc:
+      initialize-schema: never
+  flyway:
+    enabled: true
+platform:
+  user-center:
+    enabled: ${USER_CENTER_ENABLED:false}
+    issuer: ${USER_CENTER_ISSUER:}
+    app-origin: ${USER_CENTER_APP_ORIGIN:}
+    login-client-id: ${USER_CENTER_LOGIN_CLIENT_ID:}
+    login-client-secret: ${USER_CENTER_LOGIN_CLIENT_SECRET:}
+    state-client-id: ${USER_CENTER_STATE_CLIENT_ID:}
+    state-client-secret: ${USER_CENTER_STATE_CLIENT_SECRET:}
+    bootstrap-subject: ${USER_CENTER_BOOTSTRAP_SUBJECT:}
+  pricing:
+    enabled: ${PRICING_ENABLED:true}
+    interval-ms: ${PRICING_INTERVAL_MS:1000}
+  capture-review:
+    enabled: ${CAPTURE_REVIEW_ENABLED:false}
+    api-url: ${CAPTURE_REVIEW_API_URL:}
+  content-storage:
+    backend: ${CONTENT_STORAGE_BACKEND:sql}
+    endpoint: ${OSS_ENDPOINT:}
+    bucket: ${OSS_BUCKET:}
+    prefix: ${OSS_PREFIX:platform-content/}
+    access-id: ${OSS_ACCESS_ID:}
+    access-secret: ${OSS_ACCESS_SECRET:}
+    security-token: ${OSS_SECURITY_TOKEN:}
+    staging-limit-bytes: ${CONTENT_STAGING_LIMIT_BYTES:67108864}
+  credential-gateway:
+    auto-enroll: ${CREDENTIAL_AUTO_ENROLL:false}
+    probe-service-host: ${CREDENTIAL_PROBE_SERVICE_HOST:}
+    probe-service-port: ${CREDENTIAL_PROBE_SERVICE_PORT:8080}
+    kubernetes-enabled: ${CREDENTIAL_KUBERNETES_ENABLED:false}
+    enabled: ${CREDENTIAL_GATEWAY_ENABLED:false}
+    console-url: ${CREDENTIAL_CONSOLE_URL:}
+    username: ${CREDENTIAL_CONSOLE_USERNAME:}
+    password: ${CREDENTIAL_CONSOLE_PASSWORD:}
+    applications: ${CREDENTIAL_MANAGED_APPLICATIONS:}
+    verification-urls: ${CREDENTIAL_VERIFICATION_URLS:}
+    probe-route: ${CREDENTIAL_PROBE_ROUTE:}
+    probe-path: ${CREDENTIAL_PROBE_PATH:/_platform/credential-probe}
+  native:
+    shared-auth: ${PLATFORM_NATIVE_SHARED_AUTH:false}
+    auth-boundary-plugin-url: ${PLATFORM_NATIVE_AUTH_BOUNDARY_PLUGIN_URL:}
+    existing-capability-requests:
+      enabled: ${PLATFORM_NATIVE_EXISTING_CAPABILITY_REQUESTS_ENABLED:false}
+    existing-model-requests:
+      enabled: ${PLATFORM_NATIVE_EXISTING_MODEL_REQUESTS_ENABLED:false}
+    existing-mcp-requests:
+      enabled: ${PLATFORM_NATIVE_EXISTING_MCP_REQUESTS_ENABLED:false}
+  trial:
+    collector-registry: ${PLATFORM_TRIAL_COLLECTOR_REGISTRY:platform-trial-collector}
+  capability-native:
+    mode: ${CAPABILITY_NATIVE_MODE:DISABLED}
+    cluster-id: ${CAPABILITY_NATIVE_CLUSTER_ID:}
+    api-url: ${CAPABILITY_NATIVE_API_URL:}
+    gateway-url: ${CAPABILITY_NATIVE_GATEWAY_URL:}
+    namespace: ${CAPABILITY_NATIVE_NAMESPACE:}
+    ingress-class: ${CAPABILITY_NATIVE_INGRESS_CLASS:}
+    managed-by: ${CAPABILITY_NATIVE_MANAGED_BY:}
+    auth-plugin: ${CAPABILITY_NATIVE_AUTH_PLUGIN:key-auth.internal}
+    capture-plugin: ${CAPABILITY_NATIVE_CAPTURE_PLUGIN:platform-call-recorder}
+    bridge-name: ${CAPABILITY_NATIVE_BRIDGE_NAME:default}
+    token-file: ${CAPABILITY_NATIVE_TOKEN_FILE:}
+    ca-file: ${CAPABILITY_NATIVE_CA_FILE:}
+    gateway-ca-file: ${CAPABILITY_NATIVE_GATEWAY_CA_FILE:}
+    registry-origin: ${CAPABILITY_NATIVE_REGISTRY_ORIGIN:}
+    replica-origins: ${CAPABILITY_NATIVE_REPLICA_ORIGINS:}
+    replica-safe-checks: ${CAPABILITY_NATIVE_REPLICA_SAFE_CHECKS:}
+    legacy-mcp-replica-origins: ${CAPABILITY_NATIVE_LEGACY_MCP_REPLICA_ORIGINS:}
+    legacy-mcp-read-only-targets: ${CAPABILITY_NATIVE_LEGACY_MCP_READ_ONLY_TARGETS:}
+    rest-mcp-observer-profile: ${CAPABILITY_NATIVE_REST_MCP_OBSERVER_PROFILE:}
+    rest-mcp-observer-profile-sha256: ${CAPABILITY_NATIVE_REST_MCP_OBSERVER_PROFILE_SHA256:}
+    rest-mcp-stage-receiver: ${CAPABILITY_NATIVE_REST_MCP_STAGE_RECEIVER:}
+    rest-mcp-stage-router-url: ${CAPABILITY_NATIVE_REST_MCP_STAGE_ROUTER_URL:}
+    rest-mcp-deployment-handoff-enabled: ${CAPABILITY_NATIVE_REST_MCP_DEPLOYMENT_HANDOFF_ENABLED:false}
+    rest-mcp-replica-origins: ${CAPABILITY_NATIVE_REST_MCP_REPLICA_ORIGINS:}
+    rest-mcp-formal-observer-origin: ${CAPABILITY_NATIVE_REST_MCP_FORMAL_OBSERVER_ORIGIN:}
+    rest-mcp-formal-observer-ca-file: ${CAPABILITY_NATIVE_REST_MCP_FORMAL_OBSERVER_CA_FILE:}
+    rest-mcp-formal-observer-token-file: ${CAPABILITY_NATIVE_REST_MCP_FORMAL_OBSERVER_TOKEN_FILE:}
+    rest-mcp-stable-ext-auth-url: ${CAPABILITY_NATIVE_REST_MCP_STABLE_EXT_AUTH_URL:}
+    rest-mcp-stable-tls-secret: ${CAPABILITY_NATIVE_REST_MCP_STABLE_TLS_SECRET:default}
+    rest-mcp-stable-observer-origin: ${CAPABILITY_NATIVE_REST_MCP_STABLE_OBSERVER_ORIGIN:}
+    rest-mcp-stable-observer-ca-file: ${CAPABILITY_NATIVE_REST_MCP_STABLE_OBSERVER_CA_FILE:}
+    rest-mcp-stable-observer-token-file: ${CAPABILITY_NATIVE_REST_MCP_STABLE_OBSERVER_TOKEN_FILE:}
+    legacy-mcp-observer-origin: ${CAPABILITY_NATIVE_LEGACY_MCP_OBSERVER_ORIGIN:}
+    legacy-mcp-observer-ca-file: ${CAPABILITY_NATIVE_LEGACY_MCP_OBSERVER_CA_FILE:}
+    legacy-mcp-observer-token-file: ${CAPABILITY_NATIVE_LEGACY_MCP_OBSERVER_TOKEN_FILE:}
+    legacy-mcp-owner-observer-origin: ${CAPABILITY_NATIVE_LEGACY_MCP_OWNER_OBSERVER_ORIGIN:}
+    legacy-mcp-owner-observer-ca-file: ${CAPABILITY_NATIVE_LEGACY_MCP_OWNER_OBSERVER_CA_FILE:}
+    legacy-mcp-owner-observer-token-file: ${CAPABILITY_NATIVE_LEGACY_MCP_OWNER_OBSERVER_TOKEN_FILE:}
+    legacy-mcp-protected-release-enabled: ${CAPABILITY_NATIVE_LEGACY_MCP_PROTECTED_RELEASE_ENABLED:false}
+    legacy-mcp-protected-recovery-enabled: ${CAPABILITY_NATIVE_LEGACY_MCP_PROTECTED_RECOVERY_ENABLED:false}
+    legacy-mcp-protected-recovery-observer-origin: ${CAPABILITY_NATIVE_LEGACY_MCP_PROTECTED_RECOVERY_OBSERVER_ORIGIN:}
+    legacy-mcp-protected-recovery-observer-ca-file: ${CAPABILITY_NATIVE_LEGACY_MCP_PROTECTED_RECOVERY_OBSERVER_CA_FILE:}
+    legacy-mcp-protected-recovery-observer-token-file: ${CAPABILITY_NATIVE_LEGACY_MCP_PROTECTED_RECOVERY_OBSERVER_TOKEN_FILE:}
+    legacy-mcp-protected-recovery-replica-origins: ${CAPABILITY_NATIVE_LEGACY_MCP_PROTECTED_RECOVERY_REPLICA_ORIGINS:}
+    legacy-mcp-protected-recovery-wasm-url: ${CAPABILITY_NATIVE_LEGACY_MCP_PROTECTED_RECOVERY_WASM_URL:}
+  capability-review:
+    enabled: ${CAPABILITY_REVIEW_ENABLED:false}
+    api-url: ${CAPABILITY_REVIEW_API_URL:}
+    gateway-url: ${CAPABILITY_REVIEW_GATEWAY_URL:}
+  admin-password: ${ADMIN_PASSWORD}
+  vault-key: ${VAULT_KEY}
+  fingerprint-key: ${FINGERPRINT_KEY}
+  collector-token: ${COLLECTOR_TOKEN}
+  body-retention-interval-ms: ${BODY_RETENTION_INTERVAL_MS:3600000}
+  higress-console-url: ${HIGRESS_CONSOLE_URL:}
+  higress-username: ${HIGRESS_USERNAME:}
+  higress-password: ${HIGRESS_PASSWORD:}
+logging:
+  level:
+    root: WARN
+    com.ciic.platform: INFO
+    # SDK errors may contain raw response XML; use sanitized adapter errors instead.
+    com.aliyun.oss: OFF
+    org.apache.http.wire: OFF
+    org.apache.http.headers: OFF
+    # The preview transport carries a temporary permit and private SSE session paths.
+    org.apache.hc.client5.http: OFF

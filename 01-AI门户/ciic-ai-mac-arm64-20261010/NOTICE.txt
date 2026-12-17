@@ -1,0 +1,7 @@
+This internal handoff contains a modified application based on MateClaw 1.8.0.
+The upstream project is licensed under Apache License 2.0; see LICENSE.
+The current working tree includes portal UI/branding, deployment/security,
+company search and embedding request changes. This is not an official upstream release.
+Third-party dependencies retain their respective licenses and notices in the JAR.
+Docker runtime images are downloaded separately by the recipient and retain
+their upstream licensing. No company API credentials or employee data are included.

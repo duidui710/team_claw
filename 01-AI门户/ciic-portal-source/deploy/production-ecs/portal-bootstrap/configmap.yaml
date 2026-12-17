@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mateclaw-config
+  namespace: mateclaw
+data:
+  SPRING_PROFILES_ACTIVE: polardbx
+  SERVER_SERVLET_CONTEXT_PATH: /portal
+  DB_HOST: pxc-unrrps8jf683n9.mysql.rds.ops.cloud.ciic.cn
+  DB_PORT: "3306"
+  DB_NAME: mateclaw_prod
+  DB_JDBC_URL: "jdbc:mysql://pxc-unrrps8jf683n9.mysql.rds.ops.cloud.ciic.cn:3306/mateclaw_prod?sslMode=VERIFY_IDENTITY&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=false&connectTimeout=10000&socketTimeout=15000"
+  DB_FLYWAY_ENABLED: "true"
+  MATECLAW_FLYWAY_AUTO_REPAIR: "false"
+  MATECLAW_PERSONAL_WORKSPACE_ENABLED: "true"
+  MATECLAW_CORS_ALLOWED_ORIGINS: https://ai-prod.ciic.com
+  MATECLAW_PUBLIC_BASE_URL: https://ai-prod.ciic.com/portal
+  MATECLAW_TRUST_FORWARDED_HEADERS: "false"
+  MATECLAW_OPENAPI_EXPOSE_UI: "false"
+  MATECLAW_MDM_ENABLED: "false"
+  MATECLAW_MDM_REQUIRE_VERSION: "true"
+  MATECLAW_BROWSER_ALLOW_PRIVATE_NETWORK: "false"
+  MATECLAW_BROWSER_IGNORE_HTTPS_ERRORS: "false"
+  MATECLAW_SKILL_WORKSPACE_ROOT: /app/data/skills
+  MATE_WIKI_ALLOWED_SOURCE_ROOTS: ""
+  # Preserve company-only search semantics. Application startup remains gated
+  # until approved company-search credentials have been configured separately.
+  CIIC_SEARCH_FORCE_ONLY: "true"

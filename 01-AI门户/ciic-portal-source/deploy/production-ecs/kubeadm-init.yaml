@@ -1,0 +1,28 @@
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+localAPIEndpoint:
+  advertiseAddress: 10.13.7.213
+  bindPort: 6443
+nodeRegistration:
+  name: mateclaw-prod-control
+  criSocket: unix:///run/containerd/containerd.sock
+  imagePullPolicy: Never
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+kubernetesVersion: v1.36.5
+controlPlaneEndpoint: 10.13.7.213:6443
+networking:
+  podSubnet: 192.168.0.0/16
+  serviceSubnet: 10.96.0.0/12
+etcd:
+  local:
+    dataDir: /data/etcd
+apiServer:
+  certSANs:
+    - 10.13.7.213
+    - mateclaw-prod-control
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+cgroupDriver: systemd
